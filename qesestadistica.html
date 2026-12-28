@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -199,14 +199,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cap3.html">El arte de la inferencia</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="cap4.html">Probabilidad</a></li>
-
-
-
-
-
-
-
-
+<li class="toctree-l1"><a class="reference internal" href="cap5.html">Funciones de probabilidad</a></li>
 </ul>
 
     </div>
@@ -430,7 +423,7 @@ document.write(`
 <h1>¿Qué es la estadística?<a class="headerlink" href="#que-es-la-estadistica" title="Link to this heading">#</a></h1>
 <p>Mientras bajo las gradas del metro de mi ciudad: Quito, la capital de Ecuador, pienso cómo explicarle qué es la estadística y en qué puede usarla en su vida diaria o profesional para su beneficio.</p>
 <p>El fin de la estadística son las decisiones. De hecho, los humanos ideamos la estadística para estudiar problemas, originalmente del Estado.</p>
-<p>Wikipedia dice, por ejemplo, este 26 de marzo, a la 1y25 p. m.:</p>
+<p>Wikipedia dice, por ejemplo, este 26 de marzo, a la 1:25 p. m.:</p>
 <blockquote>
 <div><p>El término alemán <em>Statistik</em>, introducido originalmente por Gottfried Achenwall en 1749, se refería al análisis de datos del Estado, es decir, la «ciencia del Estado» (o más bien, de la ciudad-estado). También se llamó aritmética política de acuerdo con la traducción literal del inglés. No fue hasta el siglo XIX cuando el término estadística adquirió el significado de recolectar y clasificar datos. Este concepto fue introducido por el agrónomo y estadista escocés sir John Sinclair (1754-1835).</p>
 </div></blockquote>
@@ -445,7 +438,7 @@ document.write(`
 <p>De acuerdo, pero la estadística tiene un componente aleatorio. Obtener datos puede ser caro y, en realidad, lo es. Por eso, su gobierno lo censa cada 10 años, las empresas no le preguntan cada día ni cada hora qué piensa de cada parte de sus productos o servicios. Las organizaciones se centran en lo más importante. Gastan dinero en la recolección de datos de características indispensables.</p>
 <p>Si yo quiero saber por qué candidato a alcalde votarán las personas, sería muy complicado preguntarle a todos los ciudadanos —y en consecuencia muy costoso. Así que quiero deducir cómo votarán todos los ciudadanos. Necesito datos. Una pésima idea sería preguntarle a mis familiares y amigos, porque estaría obteniendo información de cómo votarán mis familiares y amigos, no todas las personas de la ciudad. Veremos adelante por qué es muy mala idea. De momento, digamos que usted enumera a cada ciudadano y luego agita sus números en una urna. Decide tomar 100 de esos números y preguntarles por quién votarán a esos cien ciudadanos, como en una lotería. Así se hace una idea de cómo votarán en su ciudad. Note que el hecho de hacer aleatoria la selección, es decir: el azar revoloteará el asunto. Aleatorio es sinónimo de <strong>estocástico</strong>, un término común de uso estadístico.</p>
 <p>Es muy importante hacer aleatorizaciones como estas para asegurar la calidad de las inferencias, es decir, de las conclusiones que obtenemos a partir de los datos. En los siguientes capítulos comprenderemos a detalle por qué. Por ahora, basta con entender que la aleatorización es fundamental para que las conclusiones que obtengamos sean válidas.</p>
-<p>Más allá de eso, no podemos saber con certeza algunas cosas. Si tiene una moneda en su bolsillo, láncela al aire, tómela en la caída y mire qué cara observa. Usted no sabe cuál será el resultado con certeza, sino cuál puede ser el resultado. Seguramente ya ha oído que tiene un 50% por ciento de probabilidad de obtener una de las dos caras de la moneda. Ocurre igual cuando lanza un dado, tiene una probabilidad de obtener una cara del dado. La estadística se ocupa de ambos asuntos: del hecho de tener que hacer inferencias de una población usando una muestra y de usar datos de fenómenos estocásticos, como lanzar dados y monedas al aire, o más importante: de fenómenos estocásticos que ocurren en la vida real. Por ejemplo, las probabilidades de que una inversión sea exitosa, llueva mañana o su equipo de fútbol gane el próximo partido.</p>
+<p>Más allá de eso, no podemos saber con certeza algunas cosas. Si tiene una moneda en su bolsillo, láncela al aire, tómela en la caída y mire qué cara observa. Usted no sabe cuál será el resultado con certeza, sino cuál puede ser el resultado. Seguramente ya ha oído que tiene un 50% de probabilidad de obtener una de las dos caras de la moneda. Ocurre igual cuando lanza un dado, tiene una probabilidad de obtener una cara del dado. La estadística se ocupa de ambos asuntos: del hecho de tener que hacer inferencias de una población usando una muestra y de usar datos de fenómenos estocásticos, como lanzar dados y monedas al aire, o más importante: de fenómenos estocásticos que ocurren en la vida real. Por ejemplo, las probabilidades de que una inversión sea exitosa, llueva mañana o su equipo de fútbol gane el próximo partido.</p>
 <p><strong>Con el propósito de tomar decisiones hacemos estadísticas.</strong></p>
 <div class="important admonition">
 <p class="admonition-title">Resumen</p>
@@ -457,7 +450,7 @@ document.write(`
 <h1>Métodos gráficos<a class="headerlink" href="#metodos-graficos" title="Link to this heading">#</a></h1>
 <p>Planteémonos un problema: entender la pobreza de Ecuador. ¿Cómo podríamos hacerlo?</p>
 <p>Usaremos una tabla de datos que construí con datos del Instituto Nacional de Estadística y Censos de Ecuador <a class="reference external" href="https://www.censoecuador.gob.ec/">(INEC)</a>, datos geoespaciales de radiancia nocturna, datos de suelo urbano, entre otros. Pueden obtenerse en mi repositorio de GitHub <a class="reference external" href="https://github.com/Michaeljo112/Estimando-la-pobreza-parroquial">Michaeljo112/Estimando-la-pobreza-parroquial</a>.</p>
-<p>Cada fila es una parroquia del país. En análisis de datos solemos identificar una unidad de observación (elemento básico sobre el cual se recolectan datos) con códigos (sean numéricos o cadenas de textos, o una combinación de ambos) que denominamos identificadores únicos. En este caso, el identificador de cada parroquia es su código postal.</p>
+<p>Cada fila es una parroquia del país. En análisis de datos solemos identificar una unidad de observación (elemento básico sobre el cual se recolectan datos) con códigos (sean numéricos o cadenas de texto, o una combinación de ambos) que denominamos identificadores únicos. En este caso, el identificador de cada parroquia es su código postal.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -646,7 +639,7 @@ document.write(`
 <section id="indicadores">
 <h2>Indicadores<a class="headerlink" href="#indicadores" title="Link to this heading">#</a></h2>
 <p>Un indicador resume un fenómeno. Por ejemplo, el porcentaje de personas pobres resume la pobreza de una parroquia. Usemos un indicador para resumir la pobreza de Ecuador.</p>
-<p>Construyamos una variable que sea una medida de la pobreza. Si divido la cantidad personas pobres para la cantidad de personas en el país, obtengo el porcentaje de personas pobres. En nuestros datos, debo dividir la cantidad de personas pobres para la cantidad de personas en cada parroquia. El resultado de la división es la tasa de pobreza de la parroquia, y es un número entre 0 y 1, un porcentaje. Luego de cada explicación, insertaré el código en Python que puedes usar para hacer lo mismo.</p>
+<p>Construyamos una variable que sea una medida de la pobreza. Si divido la cantidad de personas pobres para la cantidad de personas en el país, obtengo el porcentaje de personas pobres. En nuestros datos, debo dividir la cantidad de personas pobres para la cantidad de personas en cada parroquia. El resultado de la división es la tasa de pobreza de la parroquia, y es un número entre 0 y 1, un porcentaje. Luego de cada explicación, insertaré el código en Python que puede usar para hacer lo mismo.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Tasa de pobreza&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Pobres&#39;</span><span class="p">]</span><span class="o">/</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Personas&#39;</span><span class="p">]</span>
@@ -663,7 +656,7 @@ document.write(`
 </div>
 </div>
 </div>
-<p>Cuando clasificamos en 1 y 0 los valores de una variable, basándonos en una condición como la anterior, estamos creando una variable dicotómica o <em>dummy</em> ―si prefieres anglicismos, yo no. En este caso, la condición es que la tasa de pobreza sea mayor o igual a 0,5 (en inglés, que se usa en python por defecto, los decimales se separan con punto y en español por coma).</p>
+<p>Cuando clasificamos en 1 y 0 los valores de una variable, basándonos en una condición como la anterior, estamos creando una variable dicotómica o <em>dummy</em> ―si prefiere anglicismos, yo no. En este caso, la condición es que la tasa de pobreza sea mayor o igual a 0,5 (en inglés, que se usa en Python por defecto, los decimales se separan con punto y en español por coma).</p>
 <p>Un cantón tiene varias parroquias. Pensemos en un cantón, por ejemplo, el cantón Espejo. Este cantón tiene 4 parroquias. Los valores para cada una son 0, 0, 1 y 0.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">

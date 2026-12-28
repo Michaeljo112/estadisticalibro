@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -70,6 +70,8 @@
                 gtag('config', 'G-57M0ESJTXR');
             </script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'cap2';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -199,14 +201,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cap3.html">El arte de la inferencia</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="cap4.html">Probabilidad</a></li>
-
-
-
-
-
-
-
-
+<li class="toctree-l1"><a class="reference internal" href="cap5.html">Funciones de probabilidad</a></li>
 </ul>
 
     </div>
@@ -418,7 +413,7 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="mirar-los-datos-distribuciones">
 <h1>Mirar los datos. Distribuciones<a class="headerlink" href="#mirar-los-datos-distribuciones" title="Link to this heading">#</a></h1>
 <p>Hagámonos una pregunta: ¿cuántas personas hay por hogar en el Ecuador? Para responderla, usemos los datos del censo de 2022, como antes.</p>
-<p>Los datos que el INEC se pueden descargar de su página web, pero son archivos <em>.csv</em> que son bastante pesados para procesar en tu computadora. Por eso, preparé un archivo <em>parquet</em> con datos suficientes para que puedes usarlo sin problema. Este tipo de archivo sirve para almacenar grandes conjuntos de datos de forma eficiente, se usa en Big Data.</p>
+<p>Los datos del INEC se pueden descargar de su página web, pero son archivos <em>.csv</em> que son bastante pesados para procesar en su computadora. Por eso, preparé un archivo <em>parquet</em> con datos suficientes para que pueda usarlo sin problema. Este tipo de archivo sirve para almacenar grandes conjuntos de datos de forma eficiente; se usa en Big Data.</p>
 <p>Leamos tales datos.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -952,23 +947,23 @@ document.write(`
 <div class="cell_output docutils container">
 <div class="output text_html">
 <style>
-  #altair-viz-493c6953ec7040aeb01d00874e3502ea.vega-embed {
+  #altair-viz-c4eb690d07844b8b866eb02cf64fffce.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-493c6953ec7040aeb01d00874e3502ea.vega-embed details,
-  #altair-viz-493c6953ec7040aeb01d00874e3502ea.vega-embed details summary {
+  #altair-viz-c4eb690d07844b8b866eb02cf64fffce.vega-embed details,
+  #altair-viz-c4eb690d07844b8b866eb02cf64fffce.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-493c6953ec7040aeb01d00874e3502ea"></div>
+<div id="altair-viz-c4eb690d07844b8b866eb02cf64fffce"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-493c6953ec7040aeb01d00874e3502ea") {
-      outputDiv = document.getElementById("altair-viz-493c6953ec7040aeb01d00874e3502ea");
+    if (outputDiv.id !== "altair-viz-c4eb690d07844b8b866eb02cf64fffce") {
+      outputDiv = document.getElementById("altair-viz-c4eb690d07844b8b866eb02cf64fffce");
     }
 
     const paths = {
@@ -1270,23 +1265,23 @@ document.write(`
 <div class="cell_output docutils container">
 <div class="output text_html">
 <style>
-  #altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e.vega-embed {
+  #altair-viz-eddd67c6e6044964b9a91ca50e36140c.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e.vega-embed details,
-  #altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e.vega-embed details summary {
+  #altair-viz-eddd67c6e6044964b9a91ca50e36140c.vega-embed details,
+  #altair-viz-eddd67c6e6044964b9a91ca50e36140c.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e"></div>
+<div id="altair-viz-eddd67c6e6044964b9a91ca50e36140c"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e") {
-      outputDiv = document.getElementById("altair-viz-6d4eb5040bdf47e18d49b0dd62a6eb7e");
+    if (outputDiv.id !== "altair-viz-eddd67c6e6044964b9a91ca50e36140c") {
+      outputDiv = document.getElementById("altair-viz-eddd67c6e6044964b9a91ca50e36140c");
     }
 
     const paths = {
@@ -1337,7 +1332,7 @@ document.write(`
   })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-511377a1d6b3196799ba5c0848f35792"}, "mark": {"type": "bar", "size": 20}, "encoding": {"tooltip": [{"field": "porcentaje", "type": "quantitative"}, {"field": "numhogares", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "numpersonas", "title": "N\u00famero de personas en el hogar", "type": "ordinal"}, "y": {"axis": {"format": ".0s"}, "field": "porcentaje", "title": "Frecuencia relativa", "type": "quantitative"}}, "height": 400, "title": "Distribuci\u00f3n relativa del tama\u00f1o del hogar", "width": 700, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-511377a1d6b3196799ba5c0848f35792": [{"numpersonas": 1, "numhogares": 314250, "porcentaje": 0.11302993234030048}, {"numpersonas": 2, "numhogares": 431560, "porcentaje": 0.15522417693167884}, {"numpersonas": 3, "numhogares": 536947, "porcentaje": 0.19312993820311003}, {"numpersonas": 4, "numhogares": 633787, "porcentaje": 0.22796150112382504}, {"numpersonas": 5, "numhogares": 451793, "porcentaje": 0.16250161407103064}, {"numpersonas": 6, "numhogares": 224034, "porcentaje": 0.08058090011750797}, {"numpersonas": 7, "numhogares": 100970, "porcentaje": 0.03631704779124945}, {"numpersonas": 8, "numhogares": 45275, "porcentaje": 0.016284582933037722}, {"numpersonas": 9, "numhogares": 21191, "porcentaje": 0.007622012080265099}, {"numpersonas": 10, "numhogares": 10395, "porcentaje": 0.003738889886006121}, {"numpersonas": 11, "numhogares": 4871, "porcentaje": 0.001752008911470497}, {"numpersonas": 12, "numhogares": 2479, "porcentaje": 0.0008916506038873665}, {"numpersonas": 13, "numhogares": 1212, "porcentaje": 0.00043593405885901094}, {"numpersonas": 14, "numhogares": 671, "porcentaje": 0.0002413463312660036}, {"numpersonas": 15, "numhogares": 336, "porcentaje": 0.00012085300641635947}, {"numpersonas": 16, "numhogares": 194, "porcentaje": 6.977822394277898e-05}, {"numpersonas": 17, "numhogares": 109, "porcentaje": 3.9205290771973754e-05}, {"numpersonas": 18, "numhogares": 65, "porcentaje": 2.337930183649811e-05}, {"numpersonas": 19, "numhogares": 34, "porcentaje": 1.2229173268322088e-05}, {"numpersonas": 20, "numhogares": 28, "porcentaje": 1.0071083868029957e-05}, {"numpersonas": 21, "numhogares": 11, "porcentaje": 3.9564972338689116e-06}, {"numpersonas": 22, "numhogares": 11, "porcentaje": 3.9564972338689116e-06}, {"numpersonas": 23, "numhogares": 5, "porcentaje": 1.7984078335767777e-06}, {"numpersonas": 24, "numhogares": 4, "porcentaje": 1.4387262668614222e-06}, {"numpersonas": 25, "numhogares": 1, "porcentaje": 3.5968156671535555e-07}, {"numpersonas": 26, "numhogares": 1, "porcentaje": 3.5968156671535555e-07}, {"numpersonas": 28, "numhogares": 1, "porcentaje": 3.5968156671535555e-07}, {"numpersonas": 31, "numhogares": 1, "porcentaje": 3.5968156671535555e-07}, {"numpersonas": 34, "numhogares": 1, "porcentaje": 3.5968156671535555e-07}]}}, {"mode": "vega-lite"});
 </script></div></div>
 </div>
-<p>Como nota, el gráfico conserva su forma; esto es porque solo es una forma diferente de personificar la misma información. Lo que mostramos en el gráfico de arriba es la frecuencia relativa, es decir, la porción de hogares que hay en cada grupo según la cantidad de miembros por el número total de hogares.</p>
+<p>Como nota, el gráfico conserva su forma; esto es porque solo es una forma diferente de presentar la misma información. Lo que mostramos en el gráfico de arriba es la frecuencia relativa, es decir, la porción de hogares que hay en cada grupo según la cantidad de miembros por el número total de hogares.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>La información es el significado que les damos a los datos. En nuestro análisis, cada fila de la tabla empleada es un dato y los volvimos información al analizar la distribución.</p>
@@ -1345,19 +1340,19 @@ document.write(`
 </section>
 <section id="la-frecuencia-como-probabilidad">
 <span id="id1"></span><h2>La frecuencia como probabilidad<a class="headerlink" href="#la-frecuencia-como-probabilidad" title="Link to this heading">#</a></h2>
-<p>Anteriormente dividimos el número de hogares según su tamaño por el número total de hogares para obtener la frecuencia relativa. Es decir, cuántos hogares de un miembro había para el total, cuántos de 2 para el total, cuántos de 3 para el total, et. al. Dividimos la cantidad de veces que ocurrió un evento (ser un hogar de una cantidad de miembros) por el total de eventos (el número de hogares). En este apartado veremos que esta frecuencia relativa es una estimación de la probabilidad de que un hogar tenga un tamaño determinado.</p>
-<p>Usar el término “frecuencia” resume el hecho de cuántas veces ocurre un evento respecto al total de eventos. El nombre que usamos para referirnos al total de eventos es <strong>espacio muestral</strong>. Más adelante quedará claro por qué “muestral”, de momento es importante notar que la frecuencia relativa de un evento es el porcentaje que representa respecto al espacio muestral.</p>
-<p>Consideremos otro ejemplo: si lanzamos un dado, el espacio muestral son los puntos de sus caras {1, 2, 3, 4, 5, 6}. La frecuencia relativa de que veamos un punto en una de sus caras es una de seis (1/6); de que salga 2, una de seis (1/6), etc.</p>
-<p>Al hablar de probabilidad aludimos a la frecuencia relativa de un evento. Por ejemplo, en nuestro caso, la frecuencia o probabilidad de que un hogar en el Ecuador sea de 1 miembro es 11,30%. Otra forma de ver ese 11,30% es pensar así: 113 de cada 1000 hogares tienen 1 miembro, porque 113/1000 = 11,30% = 314.250 (hogares de 1 miembro)/2.780.237 (hogares totales). La probabilidad de que un hogar en el Ecuador esté constituido de un miembro es 11,30%, porque expresa la posibilidad de observar eso basándonos en la frecuencia relativa, que a su vez se basa en la frecuencia (o cantidad de veces que ocurre algo); es decir, en qué tan habitual es el evento.</p>
-<p>Es indispensable que usted entienda que la probabilidad es una frecuencia relativa. Sino, relea los capítulos hasta aquí antes de seguir.</p>
-<p>Como seguramente ya entendió hasta este momento, la probabilidad está asociada con la distribución de los datos. Prácticamente entender la distribución de los datos es entender la probabilidad de la ocurrencia de los eventos que estamos analizando.</p>
+<p>Anteriormente dividimos el número de hogares según su tamaño por el número total de hogares para obtener la frecuencia relativa. Es decir, cuántos hogares de un miembro había para el total, cuántos de 2 para el total, cuántos de 3 para el total, etc. Dividimos la cantidad de hogares que cumplen una condición por el total de hogares observados. En este apartado veremos cómo esa frecuencia relativa puede convertirse en una probabilidad cuando planteamos una elección al azar.</p>
+<p>La <strong>frecuencia</strong> es un conteo; la <strong>frecuencia relativa</strong> divide ese conteo para el total de observaciones. Si el experimento consiste en escoger uniformemente uno de los hogares censados, el <strong>espacio muestral</strong> es el conjunto de esos hogares. El evento «tiene tres miembros» reúne los hogares que cumplen esa condición, y su frecuencia relativa es exactamente la probabilidad de seleccionarlo en ese experimento.</p>
+<p>Consideremos otro ejemplo: si lanzamos un dado justo, sus seis caras tienen la misma probabilidad. Por eso la probabilidad de obtener un 2 es <span class="math notranslate nohighlight">\(1/6\)</span>. Si lo lanzamos varias veces, la <strong>frecuencia relativa observada</strong> de los doses puede diferir de <span class="math notranslate nohighlight">\(1/6\)</span>; los datos nos sirven para examinar si el modelo del dado justo es razonable.</p>
+<p>En el censo contamos 314.250 hogares de un miembro entre 2.780.237 hogares. Su frecuencia relativa es <span class="math notranslate nohighlight">\(314.250/2.780.237\approx11{,}30\%\)</span>: aproximadamente 113 de cada 1000. Si seleccionamos <strong>uniformemente un hogar de ese censo</strong>, la probabilidad de que tenga un miembro es también 11,30 %. Para hablar de un hogar de otro año o de una muestra diferente, usaríamos la frecuencia censal como referencia, no como garantía de que la probabilidad seguirá igual.</p>
+<p>La distinción es importante: una frecuencia relativa describe lo observado; una probabilidad pertenece a un experimento o modelo definido. En la elección uniforme de un hogar censado, ambas coinciden.</p>
+<p>La distribución de tamaños de los hogares nos muestra cómo se reparten los datos. Para convertirla en una afirmación sobre probabilidades, debemos precisar <strong>qué hogar podríamos elegir</strong> y <strong>cómo lo elegiríamos</strong>.</p>
 <div class="important admonition">
 <p class="admonition-title">Resumen</p>
 <p>Hemos aprendido qué es una distribución de datos: la forma en la que estos datos están repartidos. También podríamos pensar en estas distribuciones como las ubicaciones que ocupan los datos de forma conceptual, que puede intuirse de forma gráfica.
-Además, qué es la probabilidad: la frecuencia relativa de un evento.</p>
+Además, vimos que una frecuencia relativa coincide con una probabilidad cuando escogemos uniformemente un elemento del conjunto observado.</p>
 </div>
-<p>En los próximos capítulos profundizaremos en estos conceptos. Por ahora, solo quiero que se quede con la idea de que la probabilidad es una frecuencia relativa y que las distribuciones son la forma en la que se reparten los datos.</p>
-<p>En el siguiente capítulo conoceremos algunas distribuciones comunes y útiles, que nos sirven analizar fenómenos aleatorios. Luego de ese, empezaremos a utilizar el cálculo de probabilidades.</p>
+<p>En los próximos capítulos profundizaremos en estos conceptos. Por ahora, quédese con la pregunta que conecta datos y probabilidad: ¿qué resultado se elige y con qué regla?</p>
+<p>En el siguiente capítulo usaremos esta distribución para pensar en la inferencia. Después formalizaremos la probabilidad y construiremos funciones para describir distintos fenómenos aleatorios.</p>
 </section>
 </section>
 

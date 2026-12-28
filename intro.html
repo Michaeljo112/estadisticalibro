@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -202,14 +202,7 @@
 <li class="toctree-l1"><a class="reference internal" href="cap3.html">El arte de la inferencia</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="cap4.html">Probabilidad</a></li>
-
-
-
-
-
-
-
-
+<li class="toctree-l1"><a class="reference internal" href="cap5.html">Funciones de probabilidad</a></li>
 </ul>
 
     </div>
@@ -416,8 +409,8 @@ document.write(`
 <p>Mi opinión es que el camino de estudiar matemáticas nunca termina y siempre hay que aprender, reaprender y desaprender ―como quizá todo en la vida. Eso no significa que se disfrute, al contrario, si uno puede aprender a centrarse en el proceso terminará descubriendo que le resulta gratificante.</p>
 <p>Quiero que este libro le ayude a desarrollar una manera estadística de pensar, matemática de pensar. Por eso, mi enfoque en este libro es partir de problemas aplicados y luego construir las herramientas estadísticas para resolverlos. Empezar por la intuición para deducir las matemáticas.</p>
 <p>Las matemáticas consisten en refinar nuestra intuición, en sofisticarla. Eso es lo que quiero hacer en este libro: presentarle problemas, que piense en ellos, que intuya una solución, y luego le mostraré cómo las matemáticas pueden ayudarle a resolverlos de manera rigurosa. Por tanto, no evitaremos la formalidad matemática, sino que la dominaremos paso a paso, victoria a victoria.</p>
-<p>Analizaremos situaciones reales en este libro. Eso implica analizar datos. En este libro, usaremos Python para analizar datos. No se preocupe si no es un experto en él, seré gradual en su uso, así que podrá ir aprendiéndolo; sin embargo, le recomiendo aprenderlo en paralelo en todo caso. Mi sugerencia es que, si aún no programa en Python, use asistentes de IA, que le digan que hace cada línea. Entienda la lógica, las demás mañanas de la programación aquí no son tan importantes.</p>
-<p>Lo que sí le demando es una buena base en álgebra y cálculo. Si no la tiene, le recomiendo repasar esos temas antes de empezar con este libro. Por ejemplo, si no sabe derivar o integrar, le recomiendo repasar esos temas antes de empezar con este libro. Dicto clases de cálculo y matemáticas aplicadas en mi canal de Youtube <a class="reference external" href="https://www.youtube.com/&#64;michael_joep">&#64;michael_joep</a>, si le interesa. ¡Espero que sea útil!</p>
+<p>Analizaremos situaciones reales en este libro. Eso implica analizar datos. En este libro, usaremos Python para analizar datos. No se preocupe si no es un experto en él, seré gradual en su uso, así que podrá ir aprendiéndolo; sin embargo, le recomiendo aprenderlo en paralelo en todo caso. Mi sugerencia es que, si aún no programa en Python, use asistentes de IA, que le digan qué hace cada línea. Entienda la lógica, las demás mañas de la programación aquí no son tan importantes.</p>
+<p>Lo que sí le demando es una buena base en álgebra y cálculo. Si no la tiene, le recomiendo repasar esos temas antes de empezar con este libro. Por ejemplo, si no sabe derivar o integrar, le recomiendo repasar esos temas antes de empezar con este libro. Dicto clases de cálculo y matemáticas aplicadas en mi canal de YouTube <a class="reference external" href="https://www.youtube.com/&#64;michael_joep">&#64;michael_joep</a>, si le interesa. ¡Espero que sea útil!</p>
 <p>Sin más que agregar, ¡espero que disfrute este libro, que sea un viaje intelectual que le estimule!</p>
 <p>Atentamente,</p>
 <p>Michael Peñafiel,
@@ -431,14 +424,7 @@ su econometrista favorito.</p>
 <li class="toctree-l1"><a class="reference internal" href="cap3.html">El arte de la inferencia</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cap3.html#una-idea-vaga-de-la-ley-de-grandes-numeros">Una idea vaga de la Ley de grandes números</a></li>
 <li class="toctree-l1"><a class="reference internal" href="cap4.html">Probabilidad</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#eventos-conjuntos">Eventos conjuntos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#filtros-condicionalidad">Filtros, condicionalidad</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#composicion-de-ocurrencias-combinancion-de-espacios-muestrales">Composición de ocurrencias: combinanción de espacios muestrales</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#distincion-p-a-cap-b-y-p-a-b">Distinción: <span class="math notranslate nohighlight">\(P(A \cap B)\)</span> y <span class="math notranslate nohighlight">\(P(A, B)\)</span></a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#independencia">Independencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#condicionalidad-e-independencia">Condicionalidad e independencia</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#dependencia-cuando-un-evento-cambia-la-probabilidad-de-otro">Dependencia: cuando un evento cambia la probabilidad de otro</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cap4.html#referencias">Referencias</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cap5.html">Funciones de probabilidad</a></li>
 </ul>
 </div>
 </section>
