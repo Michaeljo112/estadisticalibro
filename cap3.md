@@ -35,7 +35,7 @@ Usamos los mismos datos que en el ejercicio anterior. El bloque de código sigui
 import pandas as pd
 import pyarrow
 
-url = "C:/Users/Michael/Downloads/popec22.parquet"
+url = "https://github.com/Michaeljo112/estadisticalibro/releases/download/popec22/popec22.parquet"
 
 df = pd.read_parquet(url, engine='pyarrow')
 

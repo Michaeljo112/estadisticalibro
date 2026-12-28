@@ -156,25 +156,25 @@ La información es el significado que les damos a los datos. En nuestro análisi
 (la-frecuencia-como-probabilidad)=
 ## La frecuencia como probabilidad
 
-Anteriormente dividimos el número de hogares según su tamaño por el número total de hogares para obtener la frecuencia relativa. Es decir, cuántos hogares de un miembro había para el total, cuántos de 2 para el total, cuántos de 3 para el total, etc. Dividimos la cantidad de veces que ocurrió un evento (ser un hogar de una cantidad de miembros) por el total de eventos (el número de hogares). En este apartado veremos que esta frecuencia relativa es una estimación de la probabilidad de que un hogar tenga un tamaño determinado.
+Anteriormente dividimos el número de hogares según su tamaño por el número total de hogares para obtener la frecuencia relativa. Es decir, cuántos hogares de un miembro había para el total, cuántos de 2 para el total, cuántos de 3 para el total, etc. Dividimos la cantidad de hogares que cumplen una condición por el total de hogares observados. En este apartado veremos cómo esa frecuencia relativa puede convertirse en una probabilidad cuando planteamos una elección al azar.
 
-Usar el término "frecuencia" resume el hecho de cuántas veces ocurre un evento respecto al total de eventos. El nombre que usamos para referirnos al total de eventos es **espacio muestral**. Más adelante quedará claro por qué "muestral", de momento es importante notar que la frecuencia relativa de un evento es el porcentaje que representa respecto al espacio muestral.
+La **frecuencia** es un conteo; la **frecuencia relativa** divide ese conteo para el total de observaciones. Si el experimento consiste en escoger uniformemente uno de los hogares censados, el **espacio muestral** es el conjunto de esos hogares. El evento «tiene tres miembros» reúne los hogares que cumplen esa condición, y su frecuencia relativa es exactamente la probabilidad de seleccionarlo en ese experimento.
 
-Consideremos otro ejemplo: si lanzamos un dado, el espacio muestral son los puntos de sus caras {1, 2, 3, 4, 5, 6}. La frecuencia relativa de que veamos un punto en una de sus caras es una de seis (1/6); de que salga 2, una de seis (1/6), etc.
+Consideremos otro ejemplo: si lanzamos un dado justo, sus seis caras tienen la misma probabilidad. Por eso la probabilidad de obtener un 2 es $1/6$. Si lo lanzamos varias veces, la **frecuencia relativa observada** de los doses puede diferir de $1/6$; los datos nos sirven para examinar si el modelo del dado justo es razonable.
 
-Al hablar de probabilidad aludimos a la frecuencia relativa de un evento. Por ejemplo, en nuestro caso, la frecuencia o probabilidad de que un hogar en el Ecuador sea de 1 miembro es 11,30%. Otra forma de ver ese 11,30% es pensar así: 113 de cada 1000 hogares tienen 1 miembro, porque 113/1000 = 11,30% = 314.250 (hogares de 1 miembro)/2.780.237 (hogares totales). La probabilidad de que un hogar en el Ecuador esté constituido de un miembro es 11,30%, porque expresa la posibilidad de observar eso basándonos en la frecuencia relativa, que a su vez se basa en la frecuencia (o cantidad de veces que ocurre algo); es decir, en qué tan habitual es el evento.
+En el censo contamos 314.250 hogares de un miembro entre 2.780.237 hogares. Su frecuencia relativa es $314.250/2.780.237\approx11{,}30\%$: aproximadamente 113 de cada 1000. Si seleccionamos **uniformemente un hogar de ese censo**, la probabilidad de que tenga un miembro es también 11,30 %. Para hablar de un hogar de otro año o de una muestra diferente, usaríamos la frecuencia censal como referencia, no como garantía de que la probabilidad seguirá igual.
 
-Es indispensable que usted entienda que la probabilidad es una frecuencia relativa. Si no, relea los capítulos hasta aquí antes de seguir.
+La distinción es importante: una frecuencia relativa describe lo observado; una probabilidad pertenece a un experimento o modelo definido. En la elección uniforme de un hogar censado, ambas coinciden.
 
-Como seguramente ya entendió hasta este momento, la probabilidad está asociada con la distribución de los datos. Prácticamente entender la distribución de los datos es entender la probabilidad de la ocurrencia de los eventos que estamos analizando.
+La distribución de tamaños de los hogares nos muestra cómo se reparten los datos. Para convertirla en una afirmación sobre probabilidades, debemos precisar **qué hogar podríamos elegir** y **cómo lo elegiríamos**.
 
 ```{admonition} Resumen
 :class: important
 
 Hemos aprendido qué es una distribución de datos: la forma en la que estos datos están repartidos. También podríamos pensar en estas distribuciones como las ubicaciones que ocupan los datos de forma conceptual, que puede intuirse de forma gráfica.
-Además, qué es la probabilidad: la frecuencia relativa de un evento.
+Además, vimos que una frecuencia relativa coincide con una probabilidad cuando escogemos uniformemente un elemento del conjunto observado.
 ```
 
-En los próximos capítulos profundizaremos en estos conceptos. Por ahora, solo quiero que se quede con la idea de que la probabilidad es una frecuencia relativa y que las distribuciones son la forma en la que se reparten los datos.
+En los próximos capítulos profundizaremos en estos conceptos. Por ahora, quédese con la pregunta que conecta datos y probabilidad: ¿qué resultado se elige y con qué regla?
 
-En el siguiente capítulo conoceremos algunas distribuciones comunes y útiles, que nos sirven para analizar fenómenos aleatorios. Luego de ese, empezaremos a utilizar el cálculo de probabilidades.
+En el siguiente capítulo usaremos esta distribución para pensar en la inferencia. Después formalizaremos la probabilidad y construiremos funciones para describir distintos fenómenos aleatorios.
