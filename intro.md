@@ -11,7 +11,7 @@ Me dedico, desde hace ya unos 6 años, a la **Econometría** de forma profesiona
 
 Como la he estudiado con devoción más allá de estudios formales de pregrado y posgrado de Economía con los que cuento, y la he usado a diario en mi trabajo y en investigación científica, creo que puedo darle una buena perspectiva de lo que es y cómo puede aprovecharla.
 
-Mi opinión es que el camino de estudiar matemáticas nunca termina y siempre hay que aprender, reaprender y desaprender ―como quizá todo en la vida. Eso no significa que se disfrute, al contrario, si uno puede aprender a centrarse en el proceso terminará descubriendo que le resulta gratificante.
+Mi opinión es que el camino de estudiar matemáticas nunca termina y siempre hay que aprender, reaprender y desaprender ―como quizá todo en la vida. Eso no significa que su aprendizaje no se disfrute, al contrario, si uno puede aprender a centrarse en el proceso terminará descubriendo que le resulta gratificante.
 
 Quiero que este libro le ayude a desarrollar una manera estadística de pensar, matemática de pensar. Por eso, mi enfoque en este libro es partir de problemas aplicados y luego construir las herramientas estadísticas para resolverlos. Empezar por la intuición para deducir las matemáticas.
 
