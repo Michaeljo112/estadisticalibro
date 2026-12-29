@@ -74,6 +74,31 @@ Elijamos **un hogar** entre los 2.780.237 hogares incluidos en nuestro análisis
 En el censo encontramos 314.250 hogares de una persona, 431.560 de dos y 536.947 de tres. Los demás, 1.497.480, tienen cuatro o más personas. Guardé el conteo completo en un [CSV pequeño](datos/hogares_ecuador_2022_resumen.csv). Leámoslo y miremos primero **las cantidades**, antes de convertirlas en probabilidades.
 
 ```{code-cell} ipython3
+:tags: [remove-input]
+
+import altair as alt
+
+@alt.theme.register("graficos_libro", enable=True)
+def graficos_libro():
+    return {
+        "config": {
+            "view": {"stroke": None},
+            "axis": {"labelFont": "Arial", "titleFont": "Arial",
+                     "labelFontSize": 12, "titleFontSize": 12,
+                     "labelColor": "#334155", "titleColor": "#263238",
+                     "gridColor": "#e5e7eb", "gridOpacity": 0.8,
+                     "domainColor": "#94a3b8", "tickColor": "#94a3b8"},
+            "title": {"font": "Arial", "fontSize": 15,
+                      "fontWeight": "normal", "color": "#263238",
+                      "anchor": "start", "offset": 14},
+            "legend": {"labelFont": "Arial", "titleFont": "Arial",
+                       "labelFontSize": 12, "orient": "bottom"}
+        }
+    }
+
+```
+
+```{code-cell} ipython3
 import pandas as pd
 import altair as alt
 
@@ -83,7 +108,7 @@ alt.Chart(hogares).mark_bar(color="#013440").encode(
     y=alt.Y("numhogares:Q", title="Número de hogares"),
     tooltip=[alt.Tooltip("numpersonas:Q", title="Personas"),
              alt.Tooltip("numhogares:Q", title="Hogares", format=",d")]
-).properties(title="Conteos del censo ecuatoriano de 2022", width=700, height=350).interactive()
+).properties(title="Conteos del censo ecuatoriano de 2022", width=500, height=300).interactive()
 ```
 
 En este y los siguientes gráficos puede pasar el cursor sobre barras, puntos o curvas para consultar sus valores, y explorar la escala con el ratón.
@@ -126,17 +151,21 @@ grafico_p = alt.Chart(hogares).mark_bar(color="#013440").encode(
     x=alt.X("numpersonas:Q", title="Personas por hogar", axis=alt.Axis(tickMinStep=1)),
     y=alt.Y("probabilidad:Q", title="Probabilidad", axis=alt.Axis(format=".0%")),
     tooltip=["numpersonas:Q", alt.Tooltip("probabilidad:Q", format=".2%")]
-).properties(title="Función de probabilidad", width=340, height=320).interactive()
+).properties(title="Función de probabilidad", width=500, height=260).add_params(
+    alt.selection_interval(bind="scales", name="explorar_probabilidad")
+)
 
-grafico_F = alt.Chart(hogares).mark_line(color="#593954", point=True,
+grafico_F = alt.Chart(hogares).mark_line(color="#593954", point=True, strokeWidth=2.5,
                                        interpolate="step-after").encode(
     x=alt.X("numpersonas:Q", title="Como máximo, personas por hogar"),
     y=alt.Y("acumulada:Q", title="Probabilidad acumulada",
             scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format=".0%")),
     tooltip=["numpersonas:Q", alt.Tooltip("acumulada:Q", format=".2%")]
-).properties(title="Función acumulada", width=340, height=320).interactive()
+).properties(title="Función acumulada", width=500, height=260).add_params(
+    alt.selection_interval(bind="scales", name="explorar_acumulada")
+)
 
-grafico_p | grafico_F
+alt.vconcat(grafico_p, grafico_F)
 ```
 
 ### Las reglas que acabamos de descubrir
@@ -194,7 +223,7 @@ alt.Chart(datos_compra).mark_bar().encode(
                                     range=["#593954", "#013440"])),
     tooltip=["resultado:N", alt.Tooltip("cantidad:Q", format=",d"),
              alt.Tooltip("frecuencia:Q", format=".2%")]
-).properties(title="Compras entre las sesiones observadas", width=600, height=330).interactive()
+).properties(title="Compras entre las sesiones observadas", width=500, height=300).interactive()
 ```
 
 Elijamos una sesión al azar de estos registros. Si llamamos $n_1$ al número de sesiones con compra, $n_0$ al de sesiones sin compra y $N=n_0+n_1$ al total, la proporción observada de compras es $\widehat p=n_1/N=1908/12330\approx0{,}155$. ¿Qué probabilidad corresponde al otro valor?
@@ -251,7 +280,7 @@ alt.Chart(datos_grupos).mark_bar().encode(
         domain=["No alcanza la meta", "Alcanza la meta"],
         range=["#593954", "#013440"])),
     tooltip=["k:O", "meta:N", alt.Tooltip("frecuencia:Q", format=".2%")]
-).properties(title="Compras en grupos simulados de veinte visitas", width=700, height=350).interactive()
+).properties(title="Compras en grupos simulados de veinte visitas", width=500, height=300).interactive()
 ```
 
 El gráfico admite veintiún posiciones, de 0 a 20. ¿Por qué la probabilidad de encontrar exactamente $k$ compras tiene esa forma? Llamemos $Y_i$ al resultado de la sesión $i$, codificado como antes, y $K=Y_1+\cdots+Y_{20}$ al total de compras. Primero fijemos **una secuencia concreta**: compra en $k$ posiciones y ausencia de compra en las otras $n-k$. Por independencia, multiplicamos las probabilidades de los resultados de esa secuencia:
@@ -284,7 +313,7 @@ $$
 
 También podemos justificar el promedio mencionado al inicio. Escribimos $E[Y_i]$ para el **valor esperado** de un resultado. Como $Y_i$ vale uno con probabilidad $p$ y cero con probabilidad $1-p$, $E[Y_i]=1p+0(1-p)=p$. Como $K$ suma los $n$ resultados, $E[K]=np$; para veinte visitas, $E[K]=20p$. Esto no nos dice cuál es la probabilidad de un valor concreto de $K$: para eso construimos $p_K(k)$.
 
-Con $n=20$ y $p=\widehat p$ obtenido de las sesiones, la fórmula ya puede dibujarse sobre las barras observadas en la simulación:
+Con $n=20$ y $p=\widehat p$ obtenido de las sesiones, comparemos la fórmula con la simulación. Las barras muestran las frecuencias de los grupos seleccionados; los puntos, las probabilidades binomiales:
 
 ```{code-cell} ipython3
 binomial = np.array([math.comb(20, int(j)) * p_compra**j * (1-p_compra)**(20-j) for j in k])
@@ -294,15 +323,22 @@ comparacion_binomial = pd.DataFrame({
     "Selecciones de los datos": frecuencia_grupos.to_numpy(),
     "Función binomial": binomial
 }).melt("k", var_name="serie", value_name="probabilidad")
-alt.Chart(comparacion_binomial).mark_bar().encode(
+base_binomial = alt.Chart(comparacion_binomial).encode(
     x=alt.X("k:O", title="Compras entre veinte visitas"),
-    xOffset="serie:N",
     y=alt.Y("probabilidad:Q", title="Probabilidad", axis=alt.Axis(format=".0%")),
-    color=alt.Color("serie:N", title="",
-                    scale=alt.Scale(domain=["Selecciones de los datos", "Función binomial"],
-                                    range=["#013440", "#a35335"])),
-    tooltip=["k:O", "serie:N", alt.Tooltip("probabilidad:Q", format=".2%")]
-).properties(title="Datos simulados y función binomial", width=700, height=350).interactive()
+    tooltip=[alt.Tooltip("k:O", title="Compras"),
+             alt.Tooltip("serie:N", title="Serie"),
+             alt.Tooltip("probabilidad:Q", title="Probabilidad", format=".2%")]
+)
+barras_binomial = base_binomial.transform_filter(
+    alt.datum.serie == "Selecciones de los datos"
+).mark_bar(color="#013440")
+puntos_binomial = base_binomial.transform_filter(
+    alt.datum.serie == "Función binomial"
+).mark_point(color="#a35335", filled=True, size=85)
+(barras_binomial + puntos_binomial).properties(
+    title="Datos simulados y función binomial", width=500, height=300
+).interactive()
 ```
 
 La semejanza tiene una explicación: diseñamos la selección con reposición para que cumpla las condiciones binomiales. En veinte visitas futuras, la probabilidad de compra podría variar según la temporada, la promoción o el tipo de visitante; entonces su distribución podría diferir de esta.
@@ -363,7 +399,7 @@ alt.Chart(datos_minutos).mark_bar(color="#593954").encode(
     x=alt.X("viajes:O", title="Viajes que comenzaron en un minuto"),
     y=alt.Y("frecuencia:Q", title="Frecuencia relativa", axis=alt.Axis(format=".0%")),
     tooltip=["viajes:O", alt.Tooltip("frecuencia:Q", format=".2%")]
-).properties(title="Conteos observados en 120 minutos", width=700, height=350).interactive()
+).properties(title="Conteos observados en 120 minutos", width=500, height=300).interactive()
 ```
 
 ¿Qué función podría explicar estos conteos? Necesitamos **supuestos sobre las llegadas**, porque el histograma por sí solo no determina una fórmula. Imaginemos que dividimos **un minuto** en $m$ intervalos muy pequeños. Supongamos que las llegadas en intervalos separados son independientes, que la tasa se mantiene constante y que, al estrechar los intervalos, la posibilidad de dos o más llegadas en uno de ellos se vuelve despreciable. Si esperamos $\lambda$ viajes en un minuto, la probabilidad aproximada de una llegada en cada intervalo es $\lambda/m$.
@@ -404,15 +440,22 @@ comparacion_poisson = pd.DataFrame({
     "Minutos observados": frecuencia_minutos.to_numpy(),
     "Función de Poisson": poisson
 }).melt("viajes", var_name="serie", value_name="probabilidad")
-alt.Chart(comparacion_poisson).mark_bar().encode(
+base_poisson = alt.Chart(comparacion_poisson).encode(
     x=alt.X("viajes:O", title="Viajes que comenzaron en un minuto"),
-    xOffset="serie:N",
     y=alt.Y("probabilidad:Q", title="Probabilidad", axis=alt.Axis(format=".0%")),
-    color=alt.Color("serie:N", title="",
-                    scale=alt.Scale(domain=["Minutos observados", "Función de Poisson"],
-                                    range=["#593954", "#a35335"])),
-    tooltip=["viajes:O", "serie:N", alt.Tooltip("probabilidad:Q", format=".2%")]
-).properties(title="Conteos observados y función de Poisson", width=700, height=350).interactive()
+    tooltip=[alt.Tooltip("viajes:O", title="Viajes"),
+             alt.Tooltip("serie:N", title="Serie"),
+             alt.Tooltip("probabilidad:Q", title="Probabilidad", format=".2%")]
+)
+barras_poisson = base_poisson.transform_filter(
+    alt.datum.serie == "Minutos observados"
+).mark_bar(color="#593954")
+puntos_poisson = base_poisson.transform_filter(
+    alt.datum.serie == "Función de Poisson"
+).mark_point(color="#a35335", filled=True, size=85)
+(barras_poisson + puntos_poisson).properties(
+    title="Conteos observados y función de Poisson", width=500, height=300
+).interactive()
 ```
 
 En esta ventana, la media y la varianza de los conteos son parecidas, como esperaríamos bajo Poisson. Eso es una pista favorable, no una prueba de que las llegadas sean independientes. Si juntáramos horas de madrugada con horas de mayor actividad, la tasa cambiaría y la misma función podría describirlas mal.
@@ -438,7 +481,7 @@ alt.Chart(tabla_esperas).mark_bar(color="#593954").encode(
     x2="hasta:Q",
     y=alt.Y("densidad:Q", title="Densidad observada"),
     tooltip=["desde:Q", "hasta:Q", alt.Tooltip("densidad:Q", format=".4f")]
-).properties(title="Esperas observadas", width=700, height=350).interactive()
+).properties(title="Esperas observadas", width=500, height=300).interactive()
 ```
 
 Construyamos una función para un tiempo de espera **continuo**. Imaginemos que empezamos el reloj justo después del comienzo de un viaje. Bajo el supuesto de llegadas independientes con tasa constante, lo que ocurra después sigue la misma regla. Nuestra tasa anterior estaba en viajes por minuto; en segundos sería $\lambda_s=\lambda/60$. Durante $t$ segundos, el número medio de viajes sería $\lambda_s t$. Si aplicamos la función de Poisson recién deducida, la probabilidad de **cero** viajes en ese intervalo es
@@ -483,7 +526,7 @@ curva = alt.Chart(curva_exponencial).mark_line(color="#a35335", strokeWidth=3).e
              alt.Tooltip("densidad:Q", format=".4f")]
 )
 (barras + curva).properties(title="Esperas observadas y densidad exponencial",
-                            width=700, height=350).interactive()
+                            width=500, height=300).interactive()
 ```
 
 Una variable continua exponencial no asigna probabilidad positiva a una espera de exactamente cero segundos. La precisión del registro explica parte de la diferencia en el primer bloque. Además, contar viajes que **comienzan** no equivale necesariamente al tiempo que una persona espera para conseguir taxi.
@@ -508,7 +551,7 @@ alt.Chart(tabla_horas).mark_bar(color="#013440").encode(
     x2="hasta:Q",
     y=alt.Y("densidad:Q", title="Densidad observada"),
     tooltip=["desde:Q", "hasta:Q", alt.Tooltip("densidad:Q", format=".4f")]
-).properties(title="Comienzos observados", width=700, height=350).interactive()
+).properties(title="Comienzos observados", width=500, height=300).interactive()
 ```
 
 Las barras varían, pero planteemos el modelo más sencillo para una tasa estable. Si dividimos la ventana en $m$ partes de igual duración y ninguna es favorecida, el viaje elegido tiene probabilidad $1/m$ de caer en cada parte. Cada parte mide $120/m$ minutos. La probabilidad **por minuto de longitud** sería entonces $(1/m)/(120/m)=1/120$, sin importar cuán pequeñas hagamos las partes.
@@ -553,7 +596,7 @@ curva = alt.Chart(linea_uniforme).mark_line(color="#a35335", strokeWidth=3).enco
     tooltip=["minuto:Q", alt.Tooltip("densidad:Q", format=".4f")]
 )
 (barras + curva).properties(title="Comienzos observados y densidad uniforme",
-                            width=700, height=350).interactive()
+                            width=500, height=300).interactive()
 ```
 
 El gráfico nos deja inspeccionar la idea de tasa estable en esta ventana: intervalos más concurridos elevan las barras sobre la línea y los menos concurridos las bajan. La línea no es una propiedad garantizada de los taxis; es el modelo que estamos contrastando con los datos.
@@ -590,11 +633,11 @@ print(f"Mínimo: {estaturas.min():.1f} cm; máximo: {estaturas.max():.1f} cm")
 print(f"Media: {estaturas.mean():.1f} cm; desviación estándar: {estaturas.std():.1f} cm")
 
 alt.Chart(tabla_estaturas).mark_bar(color="#013440").encode(
-    x=alt.X("desde:Q", title="Estatura (cm)"),
+    x=alt.X("desde:Q", title="Estatura (cm)", scale=alt.Scale(domain=[145, 205])),
     x2="hasta:Q",
     y=alt.Y("densidad:Q", title="Densidad observada"),
     tooltip=["desde:Q", "hasta:Q", alt.Tooltip("densidad:Q", format=".4f")]
-).properties(title="Estaturas medidas: hombres de 20 a 39 años", width=700, height=350).interactive()
+).properties(title="Estaturas medidas: hombres de 20 a 39 años", width=500, height=300).interactive()
 ```
 
 Las 731 estaturas se concentran cerca de 175 cm y las mediciones alejadas del centro son menos frecuentes. El histograma sugiere probar una campana aproximadamente simétrica; **no determina una fórmula única**. Para construir una función concreta necesitamos una regla adicional sobre cómo baja su altura.
@@ -658,18 +701,19 @@ densidad_normal = np.exp(-0.5 * ((valores_estatura - mu) / sigma)**2) / (sigma *
 
 curva_normal = pd.DataFrame({"estatura": valores_estatura, "densidad": densidad_normal})
 barras = alt.Chart(tabla_estaturas).mark_bar(color="#013440", opacity=0.65).encode(
-    x=alt.X("desde:Q", title="Estatura (cm)"),
+    x=alt.X("desde:Q", title="Estatura (cm)", scale=alt.Scale(domain=[145, 205])),
     x2="hasta:Q",
     y=alt.Y("densidad:Q", title="Densidad"),
     tooltip=["desde:Q", "hasta:Q", alt.Tooltip("densidad:Q", format=".4f")]
 )
 curva = alt.Chart(curva_normal).mark_line(color="#a35335", strokeWidth=3).encode(
-    x=alt.X("estatura:Q", title="Estatura (cm)"), y="densidad:Q",
+    x=alt.X("estatura:Q", title="Estatura (cm)", scale=alt.Scale(domain=[145, 205])),
+    y="densidad:Q",
     tooltip=[alt.Tooltip("estatura:Q", format=".1f"),
              alt.Tooltip("densidad:Q", format=".4f")]
 )
 (barras + curva).properties(title="Estaturas observadas y curva normal ajustada",
-                            width=700, height=350).interactive()
+                            width=500, height=300).interactive()
 ```
 
 La línea pasa cerca de las barras, pero una superposición visual no basta. Podemos comprobar otra consecuencia de la función que construimos: bajo una normal, cerca del 68,3 % de la probabilidad cae entre $\mu-\sigma$ y $\mu+\sigma$, y cerca del 95,4 % entre $\mu-2\sigma$ y $\mu+2\sigma$. ¿Qué proporciones encontramos en las estaturas medidas?
@@ -693,7 +737,7 @@ alt.Chart(datos_cobertura).mark_bar().encode(
                     scale=alt.Scale(domain=["Datos", "Curva normal"],
                                     range=["#013440", "#a35335"])),
     tooltip=["intervalo:N", "serie:N", alt.Tooltip("proporción:Q", format=".2%")]
-).properties(title="Cobertura observada frente a la normal", width=700, height=350).interactive()
+).properties(title="Cobertura observada frente a la normal", width=500, height=300).interactive()
 ```
 
 Entre los participantes, el 68,7 % cae dentro de una desviación estándar y el 94,5 % dentro de dos: valores cercanos a los de la curva normal. Esa concordancia hace **razonable usarla como aproximación para este grupo**, aunque no demuestra que los datos sigan exactamente una normal.
